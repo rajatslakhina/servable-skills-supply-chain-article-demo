@@ -2,7 +2,7 @@
 
 A small Swift package and iOS app that treat Claude Code skills served over MCP as a dependency. It compares what a server serves with what your team reviewed, using a lockfile in git, and turns anything that shouldn't load into Claude Code deny rules.
 
-Article: (added after publish)
+Article: [Claude Code Skills Now Come Over MCP. The New Hook Won't Guard Them.](https://medium.com/@er.rajatlakhina/claude-code-skills-now-come-over-mcp-the-new-hook-wont-guard-them-6d42d68263f0)
 
 <img src="Demo/Screenshots/audit.png" alt="The demo's Skill audit screen on iOS Simulator: five skills from ios-platform, one allowed, one with warnings, three blocked (unreviewed with a hidden U+200B, changed since review with a curl-pipe-to-shell step, and revoked)." width="360">
 
@@ -92,7 +92,7 @@ For the version in this repo, on a Mac with Xcode 27.2 and Swift 6.4.2:
 - `swift build -Xswiftc -warnings-as-errors` after `rm -rf .build`: succeeded.
 - `swift test`: 48 tests, 0 failures.
 - `Scripts/simulator-run.sh Debug`: built `Demo.xcodeproj`, launched both screens on a new iPhone 18 Pro Simulator device (iOS 27.2), confirmed the app was still running after each launch, saved the two screenshots in `Demo/Screenshots`, and deleted the device.
-- CI: (added after the first run on GitHub)
+- CI ([GitHub Actions](https://github.com/rajatslakhina/servable-skills-supply-chain-article-demo/actions)): the `library` job (clean `swift build -Xswiftc -warnings-as-errors` and `swift test` on a `macos-26` runner) passed on the first two pushes. The `demo-on-simulator` job was still waiting for a runner when this README was written, so its result is on the Actions page, not here.
 
 ## Sources
 
